@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The search-profile API and host: SearchProfile, SearchProfileFactory, the registry, the plugin
+     loader and the shared Solr support. JDK only, so it moves into Kramerius unchanged, and profile
+     plugins compile against it with `provided` scope (DESIGN.md, "Profile plugins"). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cz.mzk</groupId>
+        <artifactId>search-profile-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>search-profile-core</artifactId>
+    <packaging>jar</packaging>
+
+    <build>
+        <plugins>
+            <plugin>
+                <!-- Publishes StubSolr and the test factory for the agent's and profiles' tests. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>test-jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
